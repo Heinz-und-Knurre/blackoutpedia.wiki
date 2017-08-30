@@ -66,23 +66,33 @@ Finally move the boot content to the boot partition and unmount everything
 mv root/boot/* boot
 umount boot root
 ```
+
 # Copy pre-populated index directory
+Because the creation of an index for BlackoutPedia is a CPU intensive process, it is highly recommended to create such an index directory on your PC and copy over the result to the SD card directly.
+
+This will safe a lot of time, as user `root` run 
 ```
 mkdir data
 mount /dev/mmcblk0p3 data
-cp -r 201708_dewiki data
+cp -r <source index directory> data
 umount data
 ```
+
 # Configure access point
-Boot Raspberry Pi and update
+Now take out the SD card plug it into your Pi and boot it. Make sure the Pi is connected to by wire. After a couple of seconds you can log into the Pi and run a system update. The `alarm` users default password is `alarm` and the `root` users default password is `root`. Check your home network to find out the actual IP address of the Pi (I am using 1.2.3.4 in the example below)
 ```
 ssh alarm@1.2.3.4
+su - root
 pacman -Syu
 ```
-Install create_ap
+Once updated you can continue with installing a package that will ease the creation of the accesspoint
 ```
 pacman -S create_ap
-create_ap -n wlan0 BlackoutPedia
+```
+After the installation, we create a copy of the config file that the preconfigured service is using and we will launch `create_ap` manually to storing our new configuration (no internet sharing, no password). Finally we start the access point and enable the service on boot
+```
+mv /etc/create_ap.conf /etc/create_ap.conf.orig
+create_ap -n wlan0 BlackoutPedia --mkconfig /etc/create_ap.conf
 systemctl start create_ap
 systemctl enable create_ap
 ```
