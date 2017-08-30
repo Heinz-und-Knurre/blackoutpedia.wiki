@@ -1,0 +1,1 @@
+How to get BlackoutPedia on Raspberry Pi 3
