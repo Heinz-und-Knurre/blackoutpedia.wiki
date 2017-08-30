@@ -1,3 +1,9 @@
+# Overview
+* Basic arch linux installation
+* Copy of index directory
+* Configure Access Point
+* BlackoutPedia installation
+
 # Basic arch linux installation
 ```
 fdisk /dev/mmcblk0
