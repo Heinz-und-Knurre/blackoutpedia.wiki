@@ -1,6 +1,6 @@
 # Overview
 These are the steps to follow in order to get the full BlackoutPedia installation running on the Raspberry Pi 3
-* [Basic arch linux installation](#Basic-arch-linux-installation)
+* [Basic arch linux installation](#basic-arch-linux-installation)
 * [Copy pre-populated index directory#](Copy-pre-populated-index-directory)
 * [Configure access point](#Configure-access-point)
 * [BlackoutPedia installation](#BlackoutPedia-installation)
