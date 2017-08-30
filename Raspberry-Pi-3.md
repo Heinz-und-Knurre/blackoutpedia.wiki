@@ -3,7 +3,7 @@ These are the steps to follow in order to get the full BlackoutPedia installatio
 * [Basic arch linux installation](#basic-arch-linux-installation)
 * [Copy pre-populated index directory](#copy-pre-populated-index-directory)
 * [Configure access point](#configure-access-point)
-* [BlackoutPedia installation](#blackoutpedia-installation)
+* [Software installation](#software-installation)
 
 # Prerequisites
 * You have a Linux based PC that has a SD card reader
@@ -97,7 +97,7 @@ systemctl start create_ap
 systemctl enable create_ap
 ```
 
-# BackoutPedia installation
+# Software installation
 This requires first of all a Java 8 installation, as `root` run
 ```
 pacman -S jre8-openjdk-headless
