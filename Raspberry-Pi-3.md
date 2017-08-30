@@ -139,7 +139,7 @@ WantedBy=multi-user.target
 
 [Service]
 User=alarm
-ExecStart=/usr/bin/java -jar /opt/blackoutpedia/blackoutpedia.jar --index /data/201708de_wiki --bind 0.0.0.0
+ExecStart=/usr/bin/java -jar /opt/blackoutpedia/blackoutpedia.jar --index /data/201708_dewiki --bind 0.0.0.0
 ```
 After the file is created you can enable the service for auto booting and start it by running
 ```
