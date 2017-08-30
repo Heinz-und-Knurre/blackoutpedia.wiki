@@ -74,7 +74,7 @@ This will safe a lot of time, as user `root` run
 ```
 mkdir data
 mount /dev/mmcblk0p3 data
-cp -r <source index directory> data
+cp -r 201708_dewiki data
 umount data
 ```
 
@@ -97,3 +97,31 @@ systemctl start create_ap
 systemctl enable create_ap
 ```
 
+# BackoutPedia installation
+This requires first of all a Java 8 installation, as `root` run
+```
+pacman -S jre8-openjdk-headless
+```
+Then we have to make sure the data partition is properly mounted
+```
+mkdir /data
+mount /dev/mmcblk0p3 /data
+```
+And ensure it is mounted automatically after restart, by adding the following line to `/etc/fstab`
+```
+/dev/mmcblk0p3  /data   ext4    defaults        0       0
+```
+Now create a folder for BlackoutPedia
+```
+mkdir /opt/blackoutpedia
+chown alarm.alarm /opt/blackoutpedia
+```
+And copy the JAR archive from your PC
+```
+scp blackoutpedia.jar alarm@1.2.3.4:/opt/blackoutpedia
+```
+From the SSH terminal with the Raspberry connection you can start BlackoutPedia for testing
+```
+java -jar /opt/blackoutpedia/blackoutpedia.jar --index /data/201708_dewiki --bind 0.0.0.0
+```
+Past that point you should be able to reach it through a Smartphone that you connect with the `BlackoutPedia` wifi by browsing to `http://192.168.12.1:8080`
