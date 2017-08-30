@@ -111,10 +111,11 @@ And ensure it is mounted automatically after restart, by adding the following li
 ```
 /dev/mmcblk0p3  /data   ext4    defaults        0       0
 ```
-Now create a folder for BlackoutPedia
+Now create a folder for BlackoutPedia and change the owner for the data partition
 ```
 mkdir /opt/blackoutpedia
 chown alarm.alarm /opt/blackoutpedia
+chown -R alarm.alarm /data
 ```
 And copy the JAR archive from your PC
 ```
@@ -125,3 +126,23 @@ From the SSH terminal with the Raspberry connection you can start BlackoutPedia 
 java -jar /opt/blackoutpedia/blackoutpedia.jar --index /data/201708_dewiki --bind 0.0.0.0
 ```
 Past that point you should be able to reach it through a Smartphone that you connect with the `BlackoutPedia` wifi by browsing to `http://192.168.12.1:8080`
+
+Stop BlackoutPedia by hiting `Ctrl+C`
+
+We now want to enable Blackoutpedia as a service that it automatically starts at boot time, so as user `root` create a file `/etc/systemd/system/blackoutpedia.service` with the following content
+```
+[Unit]
+Description=BlackoutPedia service
+
+[Install]
+WantedBy=multi-user.target
+
+[Service]
+User=alarm
+ExecStart=/usr/bin/java -jar /opt/blackoutpedia/blackoutpedia.jar --index /data/201708de_wiki --bind 0.0.0.0
+```
+After the file is created you can enable the service for auto booting and start it by running
+```
+systemctl enable blackoutpedia
+systemctl start blackoutpedia
+```
